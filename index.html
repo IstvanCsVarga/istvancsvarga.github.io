@@ -112,8 +112,8 @@ ${fixes.map(([name,repo,num,desc])=>`<div class="fix"><a href="https://github.co
 ${projects.map(([name,repo,desc])=>`<details><summary>${name}</summary><p>${desc} <a href="https://github.com/IstvanCsVarga/${repo}">${t('Source','Forráskód')} ↗</a></p></details>`).join('')}
 <section class="writing" aria-labelledby="writing">
 <h2 id="writing">${t('Writing','Írásaim')}</h2>
-<a lang="en" href="https://www.linkedin.com/pulse/mystery-imagepullbackoff-how-missing-https-broke-my-pods-varga-qprle/">The Mystery of the ImagePullBackOff: How a Missing https:// Broke My Pods ↗</a>
-<p>${t('Four pods, one image. Why did only two get a 401 from the registry?','Négy pod, ugyanaz a konténerkép. Miért csak kettő kapott 401-es hibát az Azure Container Registrytől?')}</p>
+<a lang="en" href="https://www.linkedin.com/pulse/mystery-imagepullbackoff-how-missing-https-broke-my-pods-varga-qprle/">Four Pods, One Image, Two Failures ↗</a>
+<p>${t('Two pods started. The others hit ImagePullBackOff. I traced the 401 to a registry hostname in a Kubernetes Secret.','Két pod elindult, a másik kettő ImagePullBackOff állapotba került. A 401-es hiba nyomán egy Kubernetes Secretben találtam meg a hibás kiszolgálónevet.')}</p>
 <small><time datetime="2025-04-12">${t('April 12, 2025','2025. április 12.')}</time> · ${t('LinkedIn','LinkedIn · angolul')}</small>
 </section>
 <footer><nav><a href="mailto:istvan@istvanv.dev">istvan@istvanv.dev</a><a href="https://github.com/IstvanCsVarga/">GitHub</a><a href="https://linkedin.com/in/istvan-csaba-varga">LinkedIn</a></nav></footer>`}
