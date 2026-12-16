@@ -1,34 +1,27 @@
 name: Deploy to GitHub Pages
-
 on:
   push:
-    branches:
-      - master 
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-portfolio
+
 jobs:
-  build-and-deploy:
+  publish:
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
-
     steps:
-    - name: Checkout
-      uses: actions/checkout@v4
-
-    - name: Install Node.js
-      uses: actions/setup-node@v2
-      with:
-        node-version: '16'  # Specify your Node.js version here
-
-    - name: Install Dependencies
-      run: npm install
-
-    - name: Build
-      run: npm run build
-
-    - name: Deploy
-      uses: JamesIves/github-pages-deploy-action@4.1.4
-      with:
-        token: ${{ secrets.GITHUB_TOKEN }}
-        branch: gh-pages  # The branch the action should deploy to
-        folder: dist 
-        clean: true  # Automatically remove deleted files from the deployment
+      - uses: actions/checkout@v4
+      - name: Prepare static site
+        run: |
+          mkdir dist
+          cp index.html public/CNAME public/geist-license.txt dist/
+      - uses: JamesIves/github-pages-deploy-action@4.1.4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          branch: gh-pages
+          folder: dist
+          clean: true
