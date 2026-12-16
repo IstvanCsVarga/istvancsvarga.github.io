@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <title>Istvan Varga — Chain Bridge</title>
+  <rect width="32" height="32" rx="7" fill="#20499a"/>
+  <g fill="#fcfbf7">
+    <path d="M6 7h4v17H6zM22 7h4v17h-4zM5 6h6v2H5zM21 6h6v2h-6zM2 19h28v3H2z"/>
+    <path d="M2 16Q6 13 8 8Q16 23 24 8Q26 13 30 16" stroke="#fcfbf7" stroke-width="2" fill="none"/>
+    <path d="M5 26h12v1.5H5zM19 26h8v1.5h-8z"/>
+  </g>
+</svg>

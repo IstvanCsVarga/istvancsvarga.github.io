@@ -18,7 +18,7 @@ jobs:
       - name: Prepare static site
         run: |
           mkdir dist
-          cp index.html public/CNAME public/geist-license.txt dist/
+          cp index.html public/CNAME public/geist-license.txt public/favicon.{ico,svg} public/apple-touch-icon.png dist/
       - uses: JamesIves/github-pages-deploy-action@4.1.4
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
